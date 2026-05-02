@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="T11 TRUTH - Premium F1 Fan Base & Motorsport Apparel. UK-based with international shipping. Exclusive hoodies, F1 news, and video content.">
+    <title>T11 TRUTH | F1 Fan Base & Premium Motorsport Apparel</title>
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar" id="announcementBar">
+        <div class="container">
+            <span class="announcement-text">
+                <i data-lucide="truck" class="icon-sm"></i>
+                UK-Based | International Shipping Available | Free Delivery on Orders Over £100
+            </span>
+            <button class="announcement-close" onclick="document.getElementById('announcementBar').style.display='none'">
+                <i data-lucide="x" class="icon-sm"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <img src="assets/images/Logo.png" alt="T11 TRUTH F1 Fan Base" class="logo-img">
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#products" class="nav-link">Collection</a>
+                <a href="#videos" class="nav-link">F1 Videos</a>
+                <a href="#news" class="nav-link">News</a>
+                <a href="#newsletter" class="nav-link">Subscribe</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="btn-icon" id="cartBtn" aria-label="Cart">
+                    <i data-lucide="shopping-bag"></i>
+                    <span class="cart-badge">0</span>
+                </button>
+                <button class="btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <img src="assets/images/Logo.png" alt="T11 TRUTH" class="mobile-logo">
+            <button class="btn-icon" id="closeMobileMenu">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-links">
+            <a href="#products" class="mobile-link">Collection</a>
+            <a href="#videos" class="mobile-link">F1 Videos</a>
+            <a href="#news" class="mobile-link">News</a>
+            <a href="#newsletter" class="mobile-link">Subscribe</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <canvas class="hero-canvas" id="heroCanvas"></canvas>
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content">
+            <div class="hero-badge" data-animate="fade-up">
+                <span class="badge-text">EST. 2024 • PREMIUM F1 APPAREL</span>
+            </div>
+
+            <h1 class="hero-title" data-animate="fade-up" data-delay="0.1">
+                <span class="title-line">DRIVEN BY</span>
+                <span class="title-line title-accent">PASSION</span>
+                <span class="title-line">WORN WITH <span class="title-outline">PRIDE</span></span>
+            </h1>
+
+            <p class="hero-subtitle" data-animate="fade-up" data-delay="0.2">
+                The ultimate F1 fan base. Premium motorsport hoodies engineered for the paddock and the streets. 
+                Join 10,000+ fans worldwide.
+            </p>
+
+            <div class="hero-cta" data-animate="fade-up" data-delay="0.3">
+                <a href="#products" class="btn btn-primary">
+                    <span>Shop Collection</span>
+                    <i data-lucide="arrow-right"></i>
+                </a>
+                <a href="#videos" class="btn btn-outline">
+                    <i data-lucide="play-circle"></i>
+                    <span>Watch F1 Content</span>
+                </a>
+            </div>
+
+            <!-- Lead Capture Hero Form -->
+            <div class="hero-lead-form" data-animate="fade-up" data-delay="0.4">
+                <div class="lead-form-box">
+                    <div class="lead-form-header">
+                        <i data-lucide="gift"></i>
+                        <span>Get 15% Off Your First Order + Early Access to New Drops</span>
+                    </div>
+                    <form class="lead-form" id="heroLeadForm">
+                        <input type="email" placeholder="Enter your email address" required class="lead-input" id="heroEmail">
+                        <button type="submit" class="btn btn-accent">
+                            <span>Claim Offer</span>
+                            <i data-lucide="zap"></i>
+                        </button>
+                    </form>
+                    <p class="lead-form-note">No spam. Unsubscribe anytime. UK-based with international shipping.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-scroll">
+            <div class="scroll-indicator">
+                <span>Scroll</span>
+                <div class="scroll-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+        <div class="container stats-grid">
+            <div class="stat-item" data-animate="count-up">
+                <span class="stat-number" data-target="10000">0</span>
+                <span class="stat-suffix">+</span>
+                <span class="stat-label">Fans Worldwide</span>
+            </div>
+            <div class="stat-item" data-animate="count-up">
+                <span class="stat-number" data-target="50">0</span>
+                <span class="stat-suffix">+</span>
+                <span class="stat-label">Countries Shipped</span>
+            </div>
+            <div class="stat-item" data-animate="count-up">
+                <span class="stat-number" data-target="3">0</span>
+                <span class="stat-label">Premium Designs</span>
+            </div>
+            <div class="stat-item" data-animate="count-up">
+                <span class="stat-number" data-target="24">0</span>
+                <span class="stat-suffix">h</span>
+                <span class="stat-label">Dispatch Time</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">The Collection</span>
+                <h2 class="section-title">Engineered for <span class="text-accent">Speed</span></h2>
+                <p class="section-desc">Premium heavyweight hoodies inspired by Formula 1 heritage. 
+                Each piece is crafted with motorsport DNA and designed for the ultimate fan experience.</p>
+            </div>
+
+            <div class="products-grid">
+                <!-- Product 1: Black -->
+                <div class="product-card" data-animate="fade-up" data-delay="0.1">
+                    <div class="product-badge product-badge-limited">Limited</div>
+                    <div class="product-image">
+                        <img src="assets/images/product-black.png" alt="The Midnight Race Hoodie - Black" class="product-img">
+                        <div class="product-overlay">
+                            <button class="btn btn-white btn-quickview" data-product="black">
+                                <i data-lucide="eye"></i>
+                                Quick View
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">The Midnight Race Hoodie</h3>
+                        <p class="product-color">Black</p>
+                        <p class="product-desc">Sleek black with striking red T11 accents. The definitive Night Division piece for the dedicated fan.</p>
+                        <div class="product-footer">
+                            <span class="product-price">£90.00</span>
+                            <button class="btn btn-sm btn-primary" data-product="black" onclick="openWaitlist('black')">
+                                Join Waitlist
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2: Pink -->
+                <div class="product-card" data-animate="fade-up" data-delay="0.15">
+                    <div class="product-badge">New Drop</div>
+                    <div class="product-image">
+                        <img src="assets/images/product-pink.png" alt="The Sprint Hoodie - Pink" class="product-img">
+                        <div class="product-overlay">
+                            <button class="btn btn-white btn-quickview" data-product="pink">
+                                <i data-lucide="eye"></i>
+                                Quick View
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">The Sprint Hoodie</h3>
+                        <p class="product-color">Dusty Pink</p>
+                        <p class="product-desc">Stand out on the grid. Soft pink with clean white T11 branding for fans who dare to be different.</p>
+                        <div class="product-footer">
+                            <span class="product-price">£88.00</span>
+                            <button class="btn btn-sm btn-primary" data-product="pink" onclick="openWaitlist('pink')">
+                                Join Waitlist
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3: Grey -->
+                <div class="product-card" data-animate="fade-up" data-delay="0.2">
+                    <div class="product-image">
+                        <img src="assets/images/product-grey.png" alt="The Engineered Hoodie - Grey" class="product-img">
+                        <div class="product-overlay">
+                            <button class="btn btn-white btn-quickview" data-product="grey">
+                                <i data-lucide="eye"></i>
+                                Quick View
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">The Engineered Hoodie</h3>
+                        <p class="product-color">Heather Grey</p>
+                        <p class="product-desc">Technical precision meets street style. Speed, control, passion — engineered for the ultimate fan.</p>
+                        <div class="product-footer">
+                            <span class="product-price">£88.00</span>
+                            <button class="btn btn-sm btn-primary" data-product="grey" onclick="openWaitlist('grey')">
+                                Join Waitlist
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4: Cream Apricot -->
+                <div class="product-card" data-animate="fade-up" data-delay="0.25">
+                    <div class="product-badge">Bestseller</div>
+                    <div class="product-image">
+                        <img src="assets/images/product-cream.png" alt="The Paddock Hoodie - Cream Apricot" class="product-img">
+                        <div class="product-overlay">
+                            <button class="btn btn-white btn-quickview" data-product="cream">
+                                <i data-lucide="eye"></i>
+                                Quick View
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">The Paddock Hoodie</h3>
+                        <p class="product-color">Cream Apricot</p>
+                        <p class="product-desc">A warm, vintage motorsport feel. Features deep red T11 embroidery and classic racing typography.</p>
+                        <div class="product-footer">
+                            <span class="product-price">£85.00</span>
+                            <button class="btn btn-sm btn-primary" data-product="cream" onclick="openWaitlist('cream')">
+                                Join Waitlist
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5: Off-White -->
+                <div class="product-card" data-animate="fade-up" data-delay="0.3">
+                    <div class="product-image">
+                        <img src="assets/images/product-offwhite.png" alt="The Pole Position Hoodie - Off-White" class="product-img">
+                        <div class="product-overlay">
+                            <button class="btn btn-white btn-quickview" data-product="offwhite">
+                                <i data-lucide="eye"></i>
+                                Quick View
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">The Pole Position Hoodie</h3>
+                        <p class="product-color">Off-White</p>
+                        <p class="product-desc">Clean, minimal, premium. Off-white canvas with bold black and red T11 graphics. Race-day ready.</p>
+                        <div class="product-footer">
+                            <span class="product-price">£85.00</span>
+                            <button class="btn btn-sm btn-primary" data-product="offwhite" onclick="openWaitlist('offwhite')">
+                                Join Waitlist
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="products-note" data-animate="fade-up">
+                <i data-lucide="info"></i>
+                <p>All hoodies feature 100% organic cotton, premium heavyweight fabric (400gsm), and embroidered T11 TRUTH detailing. 
+                Pre-order now for June dispatch. <strong>UK-based with international shipping.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Aggregator Section -->
+    <section class="videos-section" id="videos">
+        <div class="container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">F1 Video Hub</span>
+                <h2 class="section-title">Official <span class="text-accent">F1 Content</span></h2>
+                <p class="section-desc">Search and curate official Formula 1 videos. Powered by YouTube's official API. 
+                Only embeddable, licensed content from verified F1 sources.</p>
+            </div>
+
+            <!-- API Key Settings -->
+            <div class="api-settings" data-animate="fade-up">
+                <div class="api-settings-header" onclick="toggleApiSettings()">
+                    <div class="api-settings-title">
+                        <i data-lucide="settings"></i>
+                        <span>YouTube API Configuration</span>
+                    </div>
+                    <i data-lucide="chevron-down" class="api-chevron"></i>
+                </div>
+                <div class="api-settings-body" id="apiSettingsBody">
+                    <p class="api-instructions">
+                        To search live F1 videos, enter your <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">YouTube Data API v3</a> key. 
+                        Your key is stored locally in your browser and never sent to our servers.
+                    </p>
+                    <div class="api-form">
+                        <input type="password" id="apiKeyInput" placeholder="Paste your YouTube API Key here..." class="api-input">
+                        <button onclick="saveApiKey()" class="btn btn-secondary">Save Key</button>
+                        <button onclick="clearApiKey()" class="btn btn-ghost">Clear</button>
+                    </div>
+                    <p class="api-status" id="apiStatus"></p>
+                </div>
+            </div>
+
+            <!-- Video Input -->
+            <div class="video-input-area" data-animate="fade-up">
+                <div class="video-input-box">
+                    <i data-lucide="search" class="video-input-icon"></i>
+                    <input type="text" id="videoTitleInput" placeholder="Enter F1 video title (e.g., 'Miami Grand Prix Highlights')..." 
+                           class="video-input" onkeypress="if(event.key==='Enter')addVideo()">
+                    <button onclick="addVideo()" class="btn btn-primary">
+                        <i data-lucide="plus"></i>
+                        Add Video
+                    </button>
+                </div>
+                <div class="video-suggestions">
+                    <span class="suggestion-label">Popular:</span>
+                    <button class="suggestion-chip" onclick="addSuggested('Miami Grand Prix 2026 Highlights')">Miami GP 2026</button>
+                    <button class="suggestion-chip" onclick="addSuggested('Verstappen Interview 2026')">Verstappen</button>
+                    <button class="suggestion-chip" onclick="addSuggested('F1 Tech Talk 2026')">Tech Talk</button>
+                    <button class="suggestion-chip" onclick="addSuggested('Lando Norris Pole Lap')">Norris Pole</button>
+                </div>
+            </div>
+
+            <!-- Video Grid -->
+            <div class="video-grid" id="videoGrid">
+                <!-- Videos rendered here by JS -->
+            </div>
+
+            <div class="videos-empty" id="videosEmpty">
+                <i data-lucide="film"></i>
+                <h3>No Videos Added Yet</h3>
+                <p>Search for official F1 content above or select from our suggestions. Videos are sourced directly from Formula 1's official YouTube channel.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news-section" id="news">
+        <div class="container">
+            <div class="section-header" data-animate="fade-up">
+                <span class="section-tag">Paddock News</span>
+                <h2 class="section-title">Latest from the <span class="text-accent">Grid</span></h2>
+                <p class="section-desc">Stay updated with the latest Formula 1 news, race reports, and driver updates. 
+                Information referenced from <a href="https://www.formula1.com/" target="_blank" rel="noopener">Formula1.com</a>.</p>
+            </div>
+
+            <div class="news-grid">
+                <!-- News Item 1 -->
+                <article class="news-card news-featured" data-animate="fade-up">
+                    <div class="news-image">
+                        <div class="news-image-placeholder" style="background: linear-gradient(135deg, #e10600 0%, #8b0000 100%);">
+                            <i data-lucide="trophy"></i>
+                        </div>
+                        <span class="news-category">Championship</span>
+                    </div>
+                    <div class="news-content">
+                        <time class="news-date">May 1, 2026</time>
+                        <h3 class="news-title">Verstappen Threatens to Quit F1 Over 2026 Regulation Changes</h3>
+                        <p class="news-excerpt">Four-time World Champion Max Verstappen says he is "not enjoying" F1 and is seriously considering quitting after this year due to controversial new regulations. The changes have revolutionized the cars with more battery power and a "boost" mode.</p>
+                        <a href="https://www.formula1.com/" target="_blank" rel="noopener" class="news-link">
+                            Read on Formula1.com
+                            <i data-lucide="external-link"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- News Item 2 -->
+                <article class="news-card" data-animate="fade-up" data-delay="0.1">
+                    <div class="news-image">
+                        <div class="news-image-placeholder" style="background: linear-gradient(135deg, #00d2be 0%, #008080 100%);">
+                            <i data-lucide="gauge"></i>
+                        </div>
+                        <span class="news-category">Miami GP</span>
+                    </div>
+                    <div class="news-content">
+                        <time class="news-date">May 1, 2026</time>
+                        <h3 class="news-title">Leclerc Tops FP1 as Mercedes Hit Trouble in Miami</h3>
+                        <p class="news-excerpt">Charles Leclerc led a Ferrari 1-3 in opening practice for the Miami Grand Prix, while championship leader Kimi Antonelli suffered power unit issues.</p>
+                        <a href="https://www.formula1.com/" target="_blank" rel="noopener" class="news-link">
+                            Read on Formula1.com
+                            <i data-lucide="external-link"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- News Item 3 -->
+                <article class="news-card" data-animate="fade-up" data-delay="0.2">
+                    <div class="news-image">
+                        <div class="news-image-placeholder" style="background: linear-gradient(135deg, #ff8000 0%, #ff4500 100%);">
+                            <i data-lucide="zap"></i>
+                        </div>
+                        <span class="news-category">Sprint Qualifying</span>
+                    </div>
+                    <div class="news-content">
+                        <time class="news-date">May 1, 2026</time>
+                        <h3 class="news-title">Norris Seizes Pole in Miami Sprint Qualifying</h3>
+                        <p class="news-excerpt">Lando Norris claimed pole position for Saturday's Sprint race at the Miami International Autodrome, beating Mercedes' George Russell.</p>
+                        <a href="https://www.formula1.com/" target="_blank" rel="noopener" class="news-link">
+                            Read on Formula1.com
+                            <i data-lucide="external-link"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- News Item 4 -->
+                <article class="news-card" data-animate="fade-up" data-delay="0.1">
+                    <div class="news-image">
+                        <div class="news-image-placeholder" style="background: linear-gradient(135deg, #1e90ff 0%, #00008b 100%);">
+                            <i data-lucide="trending-up"></i>
+                        </div>
+                        <span class="news-category">Standings</span>
+                    </div>
+                    <div class="news-content">
+                        <time class="news-date">May 1, 2026</time>
+                        <h3 class="news-title">Antonelli Leads Championship in Mercedes Dominance</h3>
+                        <p class="news-excerpt">19-year-old Kimi Antonelli leads the 2026 drivers' championship with 72 points, ahead of teammate George Russell with 63 points.</p>
+                        <a href="https://www.formula1.com/" target="_blank" rel="noopener" class="news-link">
+                            Read on Formula1.com
+                            <i data-lucide="external-link"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- News Item 5 -->
+                <article class="news-card" data-animate="fade-up" data-delay="0.2">
+                    <div class="news-image">
+                        <div class="news-image-placeholder" style="background: linear-gradient(135deg, #dc143c 0%, #8b0000 100%);">
+                            <i data-lucide="wrench"></i>
+                        </div>
+                        <span class="news-category">Technical</span>
+                    </div>
+                    <div class="news-content">
+                        <time class="news-date">May 1, 2026</time>
+                        <h3 class="news-title">F1 Revises Controversial 2026 Regulations</h3>
+                        <p class="news-excerpt">Formula 1 management announces refinements to the 2026 rules, limiting energy recharging in qualifying and addressing "super-clipping" concerns.</p>
+                        <a href="https://www.formula1.com/" target="_blank" rel="noopener" class="news-link">
+                            Read on Formula1.com
+                            <i data-lucide="external-link"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- News Item 6 -->
+                <article class="news-card" data-animate="fade-up" data-delay="0.3">
+                    <div class="news-image">
+                        <div class="news-image-placeholder" style="background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);">
+                            <i data-lucide="tv"></i>
+                        </div>
+                        <span class="news-category">Broadcast</span>
+                    </div>
+                    <div class="news-content">
+                        <time class="news-date">May 1, 2026</time>
+                        <h3 class="news-title">Apple TV Broadcasts First US F1 Race in New Deal</h3>
+                        <p class="news-excerpt">Formula 1's new broadcasting partnership with Apple TV faces its first major test at the Miami Grand Prix, featuring a prime-time slot for American audiences.</p>
+                        <a href="https://www.formula1.com/" target="_blank" rel="noopener" class="news-link">
+                            Read on Formula1.com
+                            <i data-lucide="external-link"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter / Lead Gen Section -->
+    <section class="newsletter-section" id="newsletter">
+        <div class="container">
+            <div class="newsletter-grid">
+                <div class="newsletter-content" data-animate="fade-right">
+                    <span class="section-tag">Join the Grid</span>
+                    <h2 class="section-title">Never Miss a <span class="text-accent">Race</span> or a <span class="text-accent">Drop</span></h2>
+                    <p class="newsletter-desc">Subscribe to the T11 TRUTH newsletter for exclusive F1 insights, early access to new collections, 
+                    member-only discounts, and paddock news delivered straight to your inbox.</p>
+
+                    <ul class="newsletter-benefits">
+                        <li><i data-lucide="check-circle"></i> 15% off your first order</li>
+                        <li><i data-lucide="check-circle"></i> Early access to limited drops</li>
+                        <li><i data-lucide="check-circle"></i> Exclusive F1 content and analysis</li>
+                        <li><i data-lucide="check-circle"></i> Free shipping alerts for your region</li>
+                    </ul>
+                </div>
+
+                <div class="newsletter-form-wrapper" data-animate="fade-left">
+                    <div class="newsletter-form-box">
+                        <div class="form-header">
+                            <i data-lucide="mail"></i>
+                            <h3>Join 10,000+ Fans</h3>
+                        </div>
+                        <form id="newsletterForm" class="newsletter-form">
+                            <div class="form-group">
+                                <label for="newsletterName">First Name</label>
+                                <input type="text" id="newsletterName" placeholder="Lewis" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newsletterEmail">Email Address</label>
+                                <input type="email" id="newsletterEmail" placeholder="fan@t11truth.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newsletterCountry">Country</label>
+                                <select id="newsletterCountry" required>
+                                    <option value="">Select your country</option>
+                                    <option value="UK">United Kingdom</option>
+                                    <option value="US">United States</option>
+                                    <option value="DE">Germany</option>
+                                    <option value="IT">Italy</option>
+                                    <option value="AU">Australia</option>
+                                    <option value="BR">Brazil</option>
+                                    <option value="NL">Netherlands</option>
+                                    <option value="FR">France</option>
+                                    <option value="ES">Spain</option>
+                                    <option value="OTHER">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group form-checkbox">
+                                <input type="checkbox" id="newsletterConsent" required>
+                                <label for="newsletterConsent">I agree to receive marketing emails and accept the privacy policy.</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <span>Subscribe Now</span>
+                                <i data-lucide="arrow-right"></i>
+                            </button>
+                        </form>
+                        <p class="form-security">
+                            <i data-lucide="shield-check"></i>
+                            Your data is secure. We never share your information.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="assets/images/Logo.png" alt="T11 TRUTH" class="footer-logo">
+                    <p class="footer-desc">The premier F1 fan base and premium motorsport apparel brand. 
+                    Born from passion, driven by precision.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i data-lucide="youtube"></i></a>
+                        <a href="#" aria-label="TikTok"><i data-lucide="music"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="#products">All Hoodies</a></li>
+                        <li><a href="#products">Midnight Race (Black)</a></li>
+                        <li><a href="#products">The Sprint (Pink)</a></li>
+                        <li><a href="#products">Engineered (Grey)</a></li>
+                        <li><a href="#products">The Paddock (Cream)</a></li>
+                        <li><a href="#products">Pole Position (Off-White)</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>F1 Content</h4>
+                    <ul>
+                        <li><a href="#videos">Video Hub</a></li>
+                        <li><a href="#news">Paddock News</a></li>
+                        <li><a href="https://www.formula1.com/" target="_blank" rel="noopener">Formula1.com</a></li>
+                        <li><a href="#">Race Calendar</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-shipping">
+                <div class="shipping-badge">
+                    <i data-lucide="map-pin"></i>
+                    <div>
+                        <strong>UK-Based</strong>
+                        <span>London, United Kingdom</span>
+                    </div>
+                </div>
+                <div class="shipping-badge">
+                    <i data-lucide="globe"></i>
+                    <div>
+                        <strong>International Shipping</strong>
+                        <span>50+ Countries Worldwide</span>
+                    </div>
+                </div>
+                <div class="shipping-badge">
+                    <i data-lucide="package"></i>
+                    <div>
+                        <strong>Express Delivery</strong>
+                        <span>Tracked & Insured</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 T11 TRUTH F1 Fan Base. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Settings</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Waitlist Modal -->
+    <div class="modal" id="waitlistModal">
+        <div class="modal-overlay" onclick="closeWaitlist()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeWaitlist()">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="modal-body">
+                <div class="modal-product">
+                    <img src="assets/images/hoodies.jpg" alt="Product" id="waitlistProductImg">
+                </div>
+                <div class="modal-form">
+                    <span class="modal-tag">Join the Waitlist</span>
+                    <h3 id="waitlistProductName">Product Name</h3>
+                    <p class="modal-desc">Be the first to know when this item is back in stock. Enter your details below and we'll notify you immediately.</p>
+                    <form id="waitlistForm">
+                        <input type="hidden" id="waitlistProduct" value="">
+                        <div class="form-group">
+                            <input type="email" placeholder="Email address" required id="waitlistEmail">
+                        </div>
+                        <div class="form-group">
+                            <select id="waitlistSize" required>
+                                <option value="">Select Size</option>
+                                <option value="S">Small</option>
+                                <option value="M">Medium</option>
+                                <option value="L">Large</option>
+                                <option value="XL">X-Large</option>
+                                <option value="XXL">XX-Large</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <span>Notify Me When Available</span>
+                            <i data-lucide="bell"></i>
+                        </button>
+                    </form>
+                    <p class="modal-note">High demand expected. Waitlist members get priority access.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i data-lucide="check-circle"></i>
+        <span id="toastMessage">Success!</span>
+    </div>
+
+    <!-- Floating CTA -->
+    <a href="#newsletter" class="floating-cta" aria-label="Join Newsletter">
+        <i data-lucide="gift"></i>
+        <span class="floating-cta-text">15% Off</span>
+    </a>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
