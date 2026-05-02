@@ -777,6 +777,77 @@ ul {
     box-shadow: var(--shadow-lg);
 }
 
+/* Product-specific card backgrounds */
+.product-card--black {
+    background: linear-gradient(180deg, #0f0f0f 0%, #1a1a1a 100%);
+    border-color: rgba(225, 6, 0, 0.15);
+}
+
+.product-card--pink {
+    background: linear-gradient(180deg, #1a1212 0%, #1f1618 100%);
+    border-color: rgba(219, 112, 147, 0.2);
+}
+
+.product-card--pink .product-color {
+    color: #db7093;
+}
+
+.product-card--grey {
+    background: linear-gradient(180deg, #1a1a1a 0%, #222222 100%);
+    border-color: rgba(170, 170, 170, 0.15);
+}
+
+.product-card--grey .product-color {
+    color: #aaaaaa;
+}
+
+.product-card--cream {
+    background: linear-gradient(180deg, #1a1814 0%, #1f1d18 100%);
+    border-color: rgba(210, 180, 140, 0.2);
+}
+
+.product-card--cream .product-color {
+    color: #d2b48c;
+}
+
+.product-card--offwhite {
+    background: linear-gradient(180deg, #1a1a18 0%, #1f1f1d 100%);
+    border-color: rgba(220, 220, 210, 0.15);
+}
+
+.product-card--offwhite .product-color {
+    color: #dcdcd2;
+}
+
+/* Product image background tint */
+.product-image {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: #0a0a0a;
+}
+
+.product-card--black .product-image {
+    background: linear-gradient(135deg, #0a0a0a 0%, #151515 100%);
+}
+
+.product-card--pink .product-image {
+    background: linear-gradient(135deg, #1a0f12 0%, #25151a 100%);
+}
+
+.product-card--grey .product-image {
+    background: linear-gradient(135deg, #151515 0%, #1f1f1f 100%);
+}
+
+.product-card--cream .product-image {
+    background: linear-gradient(135deg, #1a1610 0%, #251f18 100%);
+}
+
+.product-card--offwhite .product-image {
+    background: linear-gradient(135deg, #1a1a16 0%, #222220 100%);
+}
+
+
 .product-badge {
     position: absolute;
     top: 16px;
